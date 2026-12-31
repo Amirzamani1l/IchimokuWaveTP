@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="420" viewBox="0 0 880 420" role="img" aria-labelledby="title desc">
+  <title id="title">Ichimoku Wave TP concept illustration</title>
+  <desc id="desc">Simplified price bars, a Kijun-style midpoint line, a wave line toward a take-profit level. Concept illustration, not a screenshot.</desc>
+  <rect width="880" height="420" fill="#0f172a"/>
+  <text x="32" y="44" font-family="sans-serif" font-size="24" fill="#f8fafc">Ichimoku Wave TP — concept</text>
+  <text x="32" y="70" font-family="sans-serif" font-size="14" fill="#94a3b8">Concept illustration — not a screenshot</text>
+  <g stroke="#1e293b"><path d="M32 120H848M32 200H848M32 280H848M32 360H848"/></g>
+  <g stroke-width="3">
+    <path d="M110 300v-70M190 285v-80M270 270v-75M350 250v-80M430 235v-75M510 215v-80" stroke="#64748b"/>
+  </g>
+  <g>
+    <rect x="92" y="245" width="36" height="42" fill="#22c55e"/><rect x="172" y="222" width="36" height="48" fill="#22c55e"/>
+    <rect x="252" y="212" width="36" height="45" fill="#ef4444"/><rect x="332" y="188" width="36" height="48" fill="#22c55e"/>
+    <rect x="412" y="176" width="36" height="44" fill="#22c55e"/><rect x="492" y="152" width="36" height="48" fill="#22c55e"/>
+  </g>
+  <path d="M60 292 C220 272, 360 238, 540 205" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="8 6"/>
+  <text x="66" y="318" font-family="sans-serif" font-size="15" fill="#38bdf8">Kijun-style midpoint</text>
+  <path d="M510 200 L720 108" fill="none" stroke="#facc15" stroke-width="4"/>
+  <path d="M720 108 l-24 2 14 20 z" fill="#facc15"/>
+  <text x="548" y="150" font-family="sans-serif" font-size="15" fill="#facc15">wave line</text>
+  <path d="M560 104H848" stroke="#f472b6" stroke-width="3" stroke-dasharray="4 6"/>
+  <text x="742" y="92" font-family="sans-serif" font-size="15" fill="#f472b6">TP level</text>
+  <text x="32" y="398" font-family="sans-serif" font-size="13" fill="#94a3b8">Close above Kijun = bullish label in this simplified educational indicator. Trading involves risk; no guaranteed results.</text>
+</svg>

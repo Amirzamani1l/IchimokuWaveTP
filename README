@@ -1,29 +1,65 @@
-# Ichimoku Wave TP Indicator
+# Ichimoku Wave TP — MetaTrader 4 Indicator
 
-This project includes a custom indicator designed for analyzing price waves based on the Ichimoku trading system. The indicator identifies market trends, draws price waves, and calculates Take Profit (TP) levels to assist traders in making informed decisions.
+A small, educational **MetaTrader 4 (MQL4) indicator** that experiments with Ichimoku-style levels: it compares the current close with a Kijun-style midpoint to label the trend as bullish or bearish, draws a trend line ("wave") toward a calculated Take Profit (TP) level, and shows an alert with that level. It is a learning project and charting aid — not a trading system and not financial advice.
 
-## Features
-- **Trend Analysis**: Utilizes Ichimoku indicators to identify bullish and bearish trends.
-- **Wave Drawing**: Automatically draws price waves based on trend direction.
-- **TP Calculation**: Determines TP levels based on price movements and customizable factors.
-- **Real-time Alerts**: Sends alerts for trend direction and TP levels.
+![Concept illustration of the Ichimoku Wave TP idea](docs/assets/IchimokuWaveTP-concept.svg)
 
-## How to Use
-1. Download the indicator and load it into your trading platform (MT4).
-2. Customize the indicator parameters (e.g., Ichimoku components) to fit your trading strategy.
-3. Run the indicator on your charts to receive real-time analysis and signals.
+*Concept illustration — not a screenshot.*
+
+## What it does
+
+- Calculates Ichimoku-style values (Tenkan, Kijun, Senkou A, Senkou B, Chikou) from configurable periods.
+- Labels the trend **bullish** when the current close is above the Kijun value and **bearish** when it is below it.
+- Calculates a TP level from the previous bar's range, scaled by a configurable factor.
+- Draws a trend line from the previous bar toward the TP level and pops up an alert naming the trend direction and TP price.
+
+## How it works
+
+Inputs (with defaults):
+
+| Input | Default | Meaning |
+| --- | --- | --- |
+| `TenkanPeriod` | `9` | Tenkan-sen period |
+| `KijunPeriod` | `26` | Kijun-sen period |
+| `SenkouSpanBPeriod` | `52` | Senkou Span B period |
+| `TPFactor` | `1.5` | Multiplier applied to the previous bar's range |
+
+On each tick the indicator:
+
+1. Computes Tenkan, Kijun, and Senkou B as the midpoint of the high and low of the single bar `period` bars back, Senkou A as the average of Tenkan and Kijun, and Chikou as the close 26 bars back. Note this is a **simplified approximation** of Ichimoku: standard Ichimoku uses the highest high and lowest low *over* each period, not one bar's high/low.
+2. Compares the current close with the Kijun value to decide the trend label. (Tenkan, Senkou A/B, and Chikou are calculated but are not currently plotted or used in the decision.)
+3. In a bullish case sets `TP = previous high + (previous high - previous low) × TPFactor`; in a bearish case `TP = previous low - (previous high - previous low) × TPFactor`.
+4. Draws a `BullishWave` / `BearishWave` trend line toward that TP level and shows an alert.
 
 ## Installation
-1. Clone or download the repository.
-2. Copy the `IchimokuWaveTP.mq4` file into your MT4 `Indicators` folder.
-3. Restart your trading platform and add the indicator to your chart.
 
-## Requirements
-- MetaTrader 4 (MT4)
-- Basic understanding of the Ichimoku trading system and technical analysis.
+1. Download or clone this repository.
+2. Copy `IchimokuWaveTP.mq4` into your MetaTrader 4 indicators folder: in MT4 choose **File → Open Data Folder**, then open `MQL4/Indicators/` and paste the file there.
+3. Restart MetaTrader 4 (or right-click **Indicators** in the Navigator and choose **Refresh**).
+4. Drag **IchimokuWaveTP** from the Navigator's Indicators list onto a chart and adjust the inputs if you wish.
+
+Requirements: MetaTrader 4, and a basic understanding of the Ichimoku system and technical analysis.
+
+## Known issues and limitations
+
+- **Known compile error:** as currently committed, the Chikou line in `IchimokuWaveTP.mq4` is missing a closing parenthesis (`iClose(NULL, 0, 26;`), so the file will not compile in MetaEditor until that is fixed. This is documented here rather than silently changed; a fix is very welcome as a pull request.
+- The Ichimoku values are a simplified approximation (see above), so they will not match a standard Ichimoku indicator.
+- Only the close-vs-Kijun comparison drives the trend label; the other calculated lines are not plotted.
+- The alert fires on every tick while the condition holds, which can be noisy, and the wave objects reuse the same names each time.
+- The TP level is a simple multiple of one bar's range. It is not based on support/resistance, volatility regimes, or any backtested edge, and price may never reach it.
+
+## Risk disclaimer
+
+This is an educational tool for studying Ichimoku concepts in MQL4. It is not financial advice, not a signal service, and it does not guarantee any results. Trading involves substantial risk of loss, including losing money you put in. Test any idea on a demo account first, do your own research, and never trade money you cannot afford to lose.
 
 ## Contributing
-Feel free to fork the repository and submit pull requests if you would like to contribute or suggest improvements. If you have any questions or need assistance, please don't hesitate to reach out.
+
+Fixes (including the compile error above), a standard-Ichimoku calculation, plotted buffers, and documentation improvements are all welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
-This project is licensed under the MIT License. For more information, please refer to the LICENSE file.
+
+No license file is included in this repository yet, so default copyright applies. If you would like to reuse this code, please open an issue to ask.
+
+---
+
+If this project helped you learn MQL4 or Ichimoku concepts, a ⭐ on the repository is appreciated — it helps other learners find it.
