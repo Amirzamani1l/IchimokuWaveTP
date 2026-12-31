@@ -42,7 +42,6 @@ Requirements: MetaTrader 4, and a basic understanding of the Ichimoku system and
 
 ## Known issues and limitations
 
-- **Known compile error:** as currently committed, the Chikou line in `IchimokuWaveTP.mq4` is missing a closing parenthesis (`iClose(NULL, 0, 26;`), so the file will not compile in MetaEditor until that is fixed. This is documented here rather than silently changed; a fix is very welcome as a pull request.
 - The Ichimoku values are a simplified approximation (see above), so they will not match a standard Ichimoku indicator.
 - Only the close-vs-Kijun comparison drives the trend label; the other calculated lines are not plotted.
 - The alert fires on every tick while the condition holds, which can be noisy, and the wave objects reuse the same names each time.
@@ -54,7 +53,7 @@ This is an educational tool for studying Ichimoku concepts in MQL4. It is not fi
 
 ## Contributing
 
-Fixes (including the compile error above), a standard-Ichimoku calculation, plotted buffers, and documentation improvements are all welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
+A standard-Ichimoku calculation, plotted buffers, and documentation improvements are all welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
