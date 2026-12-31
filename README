@@ -23,13 +23,16 @@ Inputs (with defaults):
 | `KijunPeriod` | `26` | Kijun-sen period |
 | `SenkouSpanBPeriod` | `52` | Senkou Span B period |
 | `TPFactor` | `1.5` | Multiplier applied to the previous bar's range |
+| `alertOncePerBar` | `true` | `true`: at most one alert per bar per direction. `false`: alert only when the trend label changes |
+
+Invalid inputs (any period below 1, or a non-positive `TPFactor`) are rejected when the indicator loads, with the reason printed to the Experts log.
 
 On each tick the indicator:
 
 1. Computes Tenkan, Kijun, and Senkou B as the midpoint of the high and low of the single bar `period` bars back, Senkou A as the average of Tenkan and Kijun, and Chikou as the close 26 bars back. Note this is a **simplified approximation** of Ichimoku: standard Ichimoku uses the highest high and lowest low *over* each period, not one bar's high/low.
 2. Compares the current close with the Kijun value to decide the trend label. (Tenkan, Senkou A/B, and Chikou are calculated but are not currently plotted or used in the decision.)
 3. In a bullish case sets `TP = previous high + (previous high - previous low) × TPFactor`; in a bearish case `TP = previous low - (previous high - previous low) × TPFactor`.
-4. Draws a `BullishWave` / `BearishWave` trend line toward that TP level and shows an alert.
+4. Draws a `BullishWave` / `BearishWave` trend line toward that TP level (updating the existing object instead of recreating it every tick, and removing the opposite direction's line) and shows an alert, throttled as described in the inputs table. Both wave objects are removed when the indicator is removed from the chart.
 
 ## Installation
 
@@ -44,7 +47,7 @@ Requirements: MetaTrader 4, and a basic understanding of the Ichimoku system and
 
 - The Ichimoku values are a simplified approximation (see above), so they will not match a standard Ichimoku indicator.
 - Only the close-vs-Kijun comparison drives the trend label; the other calculated lines are not plotted.
-- The alert fires on every tick while the condition holds, which can be noisy, and the wave objects reuse the same names each time.
+- Alerts are throttled (once per bar by default), but on a fast timeframe that can still mean frequent pop-ups while the trend label holds.
 - The TP level is a simple multiple of one bar's range. It is not based on support/resistance, volatility regimes, or any backtested edge, and price may never reach it.
 
 ## Risk disclaimer
