@@ -4,9 +4,9 @@ Thanks for your interest in improving this MetaTrader 4 indicator.
 
 ## Ways to contribute
 
-- **Bug fixes:** open an issue or pull request describing the problem. One known issue is documented in the README: the Chikou line is missing a closing parenthesis, so the file does not compile as committed. A fix for that is especially welcome.
+- **Bug fixes:** open an issue or pull request describing the problem. (The missing-parenthesis compile error mentioned in older versions of this file was fixed in PR #3.)
 - **Standard Ichimoku calculation:** the current Tenkan/Kijun/Senkou values use a single bar's high/low instead of the highest high / lowest low over each period. A pull request implementing the standard calculation (with the change clearly described) would be a real improvement.
-- **Plotting and alerts:** indicator buffers for the lines, less noisy alerts (for example once per bar), and cleanup of chart objects on removal are all good candidates.
+- **Plotting:** indicator buffers for the Tenkan/Kijun/Senkou/Chikou lines would make the indicator much easier to study on a chart.
 - **Documentation:** installation help, screenshots from a demo account, and clearer explanations are useful.
 
 ## Guidelines
