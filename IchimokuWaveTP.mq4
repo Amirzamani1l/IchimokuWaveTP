@@ -13,7 +13,7 @@ void CalculateIchimoku()
     Kijun = (iHigh(NULL, 0, KijunPeriod) + iLow(NULL, 0, KijunPeriod)) / 2;
     SenkouA = (Tenkan + Kijun) / 2;
     SenkouB = (iHigh(NULL, 0, SenkouSpanBPeriod) + iLow(NULL, 0, SenkouSpanBPeriod)) / 2;
-    Chikou = iClose(NULL, 0, 26; // 26 periods back
+    Chikou = iClose(NULL, 0, 26); // 26 periods back
 }
 
 // OnCalculate function to draw waves and TP
